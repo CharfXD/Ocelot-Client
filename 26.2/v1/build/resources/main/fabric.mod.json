@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "ocelot_client",
+  "version": "1.0.0",
+  "name": "Ocelot Client",
+  "description": "A lightweight client-side Fabric mod with an Ocelot-branded HUD and settings screen.",
+  "authors": [
+    "Ocelot Client contributors"
+  ],
+  "license": "Apache-2.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.ocelot.client.OcelotClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
