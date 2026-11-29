@@ -17,10 +17,17 @@ directory on your operating system).
 
 ## Run
 
-From this directory:
+From this directory (PowerShell users can use `.\gradlew.bat`):
 
 ```sh
 ./gradlew run
+```
+
+To create and run a self-contained executable JAR:
+
+```sh
+./gradlew build
+java -jar build/libs/ocelot-launcher-1.0.0.jar
 ```
 
 To build a runnable distribution, use `./gradlew installDist`. Launch it with

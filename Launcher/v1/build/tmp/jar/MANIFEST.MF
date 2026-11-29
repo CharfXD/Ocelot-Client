@@ -1,2 +1,4 @@
 Manifest-Version: 1.0
+Main-Class: dev.ocelot.launcher.LauncherApp
+Multi-Release: true
 
