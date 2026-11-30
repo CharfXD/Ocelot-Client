@@ -11,9 +11,11 @@ Modrinth.
 - A Microsoft account that owns Minecraft: Java Edition
 
 The launcher does not bundle Minecraft or account credentials. Microsoft access
-tokens are kept in memory for the current app session; the configured client ID
-is stored in `~/.ocelot-launcher/launcher.properties` (or the equivalent home
-directory on your operating system).
+tokens are kept in memory for the current app session. Set the public Microsoft
+application client ID in `MinecraftAuth.java`; do not add a client secret to a
+desktop application. The selected game-data folder is stored in
+`~/.ocelot-launcher/launcher.properties` (or the equivalent home directory on
+your operating system).
 
 ## Run
 
@@ -35,12 +37,16 @@ To build a runnable distribution, use `./gradlew installDist`. Launch it with
 Windows).
 
 Create a Microsoft identity application that supports personal Microsoft
-accounts, enable public-client flows, and copy its application (client) ID.
-In the Play tab, enter that ID and select
-**Sign in with Microsoft**. Complete the device sign-in in your browser, then
-choose **Install and Play**. The first launch downloads Minecraft and Fabric
-files and can take several minutes. The separate instance and its game log are
-stored in `~/.ocelot-launcher/`.
+accounts and enable public-client flows. Copy its application (client) ID into
+the `MICROSOFT_CLIENT_ID` constant in `src/main/java/dev/ocelot/launcher/MinecraftAuth.java`,
+then rebuild. In the launcher, select **Sign in with Microsoft** and complete
+the device sign-in in your browser before choosing **Install and Play**. The
+first launch downloads Minecraft and Fabric files and can take several minutes.
+
+Use the **Settings** tab to change the game-data folder. Worlds, mods, packs,
+game settings, versions, and assets use that folder. Changing it does not move
+or delete files in the previous location. Launcher settings and logs remain in
+`~/.ocelot-launcher/`.
 
 The Modrinth tab searches projects compatible with Minecraft 26.2. Mods are
 filtered to Fabric; resource packs and shaders are filtered by game version.

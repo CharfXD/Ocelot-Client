@@ -15,6 +15,7 @@ import java.time.Duration;
 import java.util.function.Consumer;
 
 final class MinecraftAuth {
+    private static final String MICROSOFT_CLIENT_ID = "00000000402b5328";
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(20))
             .build();
@@ -22,10 +23,18 @@ final class MinecraftAuth {
     record DeviceCode(String verificationUri, String userCode) {}
     record Account(String name, String uuid, String accessToken, String xuid, String clientId) {}
 
-    Account signIn(String clientId, Consumer<DeviceCode> showCode, Consumer<String> progress)
+    boolean isConfigured() {
+        return !MICROSOFT_CLIENT_ID.equals("00000000402b5328")
+                && !MICROSOFT_CLIENT_ID.isBlank();
+    }
+
+    Account signIn(Consumer<DeviceCode> showCode, Consumer<String> progress)
             throws IOException, InterruptedException {
+        if (!isConfigured()) {
+            throw new IOException("Set MICROSOFT_CLIENT_ID in MinecraftAuth.java before signing in.");
+        }
         JsonObject device = postForm("https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode",
-                "client_id", clientId,
+                "client_id", MICROSOFT_CLIENT_ID,
                 "scope", "XboxLive.signin offline_access");
         String deviceCode = required(device, "device_code");
         String verificationUri = device.has("verification_uri")
@@ -41,7 +50,7 @@ final class MinecraftAuth {
             Thread.sleep(Duration.ofSeconds(interval).toMillis());
             oauth = postForm("https://login.microsoftonline.com/consumers/oauth2/v2.0/token",
                     "grant_type", "urn:ietf:params:oauth:grant-type:device_code",
-                    "client_id", clientId,
+                    "client_id", MICROSOFT_CLIENT_ID,
                     "device_code", deviceCode);
             if (!oauth.has("error")) {
                 break;
@@ -91,7 +100,7 @@ final class MinecraftAuth {
                 profile.get("id").getAsString(),
                 minecraftToken,
                 claims.has("xid") ? claims.get("xid").getAsString() : "",
-                clientId);
+                MICROSOFT_CLIENT_ID);
     }
 
     private static JsonObject xboxUserRequest(String token) {
