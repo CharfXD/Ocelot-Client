@@ -34,7 +34,7 @@ final class MinecraftAuth {
             throw new IOException("Set MICROSOFT_CLIENT_ID in MinecraftAuth.java before signing in.");
         }
         JsonObject device = postForm("https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode",
-                "client_id", MICROSOFT_CLIENT_ID,
+                "client_id", "00000000402b5328",
                 "scope", "XboxLive.signin offline_access");
         String deviceCode = required(device, "device_code");
         String verificationUri = device.has("verification_uri")
@@ -50,7 +50,7 @@ final class MinecraftAuth {
             Thread.sleep(Duration.ofSeconds(interval).toMillis());
             oauth = postForm("https://login.microsoftonline.com/consumers/oauth2/v2.0/token",
                     "grant_type", "urn:ietf:params:oauth:grant-type:device_code",
-                    "client_id", MICROSOFT_CLIENT_ID,
+                    "client_id", "00000000402b5328",
                     "device_code", deviceCode);
             if (!oauth.has("error")) {
                 break;
