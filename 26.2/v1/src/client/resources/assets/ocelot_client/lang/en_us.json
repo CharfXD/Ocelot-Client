@@ -1,4 +1,5 @@
 {
   "key.category.ocelot_client.main": "Ocelot Client",
-  "key.ocelot_client.open_menu": "Open Ocelot Client menu"
+  "key.ocelot_client.open_menu": "Open Ocelot Client menu",
+  "key.ocelot_client.zoom": "Zoom"
 }
